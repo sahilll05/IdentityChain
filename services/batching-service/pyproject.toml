@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "batching-service"
+version = "0.1.0"
+description = "IdentityChain Merkle Batching Service - Merkle tree computation and anchor tx scheduling"
+authors = ["DigiValt Team"]
+license = "MIT"
+packages = [{include = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+celery = "^5.3.4"
+redis = "^5.0.1"
+web3 = "^6.11.3"
+httpx = "^0.25.1"
+python-dotenv = "^1.0.0"
+pydantic = "^2.5.0"
+pydantic-settings = "^2.1.0"
+sqlalchemy = "^2.0.23"
+asyncpg = "^0.29.0"
+cryptography = "^41.0.7"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.4.3"
+black = "^23.12.0"
+flake8 = "^6.1.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

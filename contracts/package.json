@@ -1,0 +1,25 @@
+{
+  "name": "@digival/contracts",
+  "version": "0.1.0",
+  "description": "DigiValt Smart Contracts",
+  "main": "hardhat.config.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:alfajores": "hardhat run scripts/deploy.js --network alfajores",
+    "deploy:celo": "hardhat run scripts/deploy.js --network celo",
+    "verify": "hardhat verify"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.0",
+    "@nomicfoundation/hardhat-ethers": "^4.0.4",
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.3",
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "@nomicfoundation/hardhat-verify": "^3.0.10",
+    "dotenv": "^16.3.1",
+    "hardhat": "^2.19.2"
+  },
+  "dependencies": {
+    "ethers": "^6.10.0"
+  }
+}

@@ -1,0 +1,189 @@
+# API Specification
+
+## Base URLs
+
+- Development: `http://localhost:8000`
+- Staging: `https://api-staging.digival.io`
+- Production: `https://api.digival.io`
+
+## Authentication
+
+All endpoints require OIDC token in Authorization header:
+```
+Authorization: Bearer <oidc_token>
+```
+
+## Identity API Endpoints
+
+### Users
+
+#### GET /api/v1/users
+List all users (admin only)
+
+#### POST /api/v1/users
+Create new user
+```json
+{
+  "email": "user@example.com",
+  "name": "John Doe",
+  "did": "did:key:..."
+}
+```
+
+#### GET /api/v1/users/{user_id}
+Get user details
+
+#### PUT /api/v1/users/{user_id}
+Update user information
+
+#### DELETE /api/v1/users/{user_id}
+Delete user account
+
+### Credentials
+
+#### GET /api/v1/credentials
+List user's credentials
+
+#### POST /api/v1/credentials
+Create credential request
+```json
+{
+  "credential_type": "degree",
+  "issuer_did": "did:key:...",
+  "file_hash": "0x..."
+}
+```
+
+#### GET /api/v1/credentials/{credential_id}
+Get credential details
+
+#### POST /api/v1/credentials/store
+Store signed credential from issuer
+```json
+{
+  "credential": {...signed credential...},
+  "merkle_batch_id": 1,
+  "tx_hash": "0x..."
+}
+```
+
+#### DELETE /api/v1/credentials/{credential_id}
+Revoke credential
+
+### Proofs
+
+#### POST /api/v1/proofs/generate
+Generate zero-knowledge proof
+```json
+{
+  "credential_id": "cred_123",
+  "claim": "age > 18",
+  "callback_url": "https://sp.example.com/callback"
+}
+```
+
+#### POST /api/v1/proofs/verify
+Verify a proof
+```json
+{
+  "proof": {...proof data...},
+  "credential_commitment": "0x..."
+}
+```
+
+#### GET /api/v1/proofs/{proof_id}
+Get proof status
+
+## Issuer API Endpoints
+
+### Requests
+
+#### GET /api/v1/issuer/requests
+List verification requests
+
+#### POST /api/v1/issuer/requests
+Create new verification request
+
+#### GET /api/v1/issuer/requests/{request_id}
+Get request details
+
+#### POST /api/v1/issuer/requests/{request_id}/review
+Review and action a request
+```json
+{
+  "action": "approve|reject",
+  "reason": "Verified successfully",
+  "ml_score": 0.95
+}
+```
+
+### Credentials
+
+#### GET /api/v1/issuer/credentials
+List issued credentials
+
+#### POST /api/v1/issuer/credentials/sign
+Sign and issue credential
+```json
+{
+  "request_id": "req_123",
+  "claims": {...verified claims...}
+}
+```
+
+#### POST /api/v1/issuer/credentials/{credential_id}/revoke
+Revoke issued credential
+
+### Keys
+
+#### GET /api/v1/issuer/keys
+List issuer public keys
+
+#### POST /api/v1/issuer/keys/rotate
+Rotate issuer key pair
+
+#### GET /api/v1/issuer/keys/{key_id}
+Get key fingerprint and metadata
+
+## Error Responses
+
+All errors return JSON:
+```json
+{
+  "error": "error_code",
+  "message": "Human readable message",
+  "status_code": 400,
+  "timestamp": "2026-02-15T10:30:00Z"
+}
+```
+
+### Common Error Codes
+
+- `INVALID_REQUEST`: Bad request format
+- `UNAUTHORIZED`: Missing or invalid token
+- `FORBIDDEN`: Insufficient permissions
+- `NOT_FOUND`: Resource not found
+- `CONFLICT`: Duplicate resource
+- `RATE_LIMIT`: Too many requests
+- `INTERNAL_ERROR`: Server error
+
+## Rate Limiting
+
+- **Identity API**: 100 requests/minute per user
+- **Issuer API**: 50 requests/minute per issuer
+- **Proof generation**: 10 proofs/minute (compute intensive)
+
+Headers included in response:
+```
+RateLimit-Limit: 100
+RateLimit-Remaining: 99
+RateLimit-Reset: 1645000000
+```
+
+## Webhooks
+
+Issuers can configure webhooks for events:
+- `credential.issued` - Credential issued
+- `credential.revoked` - Credential revoked
+- `proof.generated` - Proof generated
+- `batch.anchored` - Batch anchored on-chain

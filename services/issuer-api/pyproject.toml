@@ -1,0 +1,36 @@
+[tool.poetry]
+name = "issuer-api"
+version = "0.1.0"
+description = "IdentityChain Issuer API - Document intake & signing orchestration"
+authors = ["DigiValt Team"]
+license = "MIT"
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.104.1"
+uvicorn = {version = "^0.24.0", extras = ["standard"]}
+sqlalchemy = "^2.0.23"
+asyncpg = "^0.29.0"
+pydantic = "^2.5.0"
+pydantic-settings = "^2.1.0"
+python-dotenv = "^1.0.0"
+httpx = "^0.25.1"
+redis = "^5.0.1"
+celery = "^5.3.4"
+cryptography = "^41.0.7"
+pyjwt = "^2.8.1"
+python-multipart = "^0.0.6"
+pillow = "^10.1.0"
+pdf2image = "^1.16.3"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.4.3"
+pytest-asyncio = "^0.21.1"
+black = "^23.12.0"
+flake8 = "^6.1.0"
+isort = "^5.13.2"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

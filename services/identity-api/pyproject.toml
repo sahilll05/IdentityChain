@@ -1,0 +1,39 @@
+[tool.poetry]
+name = "identity-api"
+version = "0.1.0"
+description = "IdentityChain Identity API - User wallets, credential store, proof generation"
+authors = ["DigiValt Team"]
+license = "MIT"
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.104.1"
+uvicorn = {version = "^0.24.0", extras = ["standard"]}
+sqlalchemy = "^2.0.23"
+asyncpg = "^0.29.0"
+pydantic = "^2.5.0"
+pydantic-settings = "^2.1.0"
+python-dotenv = "^1.0.0"
+httpx = "^0.25.1"
+redis = "^5.0.1"
+celery = "^5.3.4"
+cryptography = "^41.0.7"
+pyjwt = "^2.8.1"
+python-multipart = "^0.0.6"
+alembic = "^1.13.0"
+python-jose = {extras = ["cryptography"], version = "^3.3.0"}
+passlib = {extras = ["argon2", "bcrypt"], version = "^1.7.4"}
+argon2-cffi = "^23.1.0"
+email-validator = "^2.1.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.4.3"
+pytest-asyncio = "^0.21.1"
+black = "^23.12.0"
+flake8 = "^6.1.0"
+isort = "^5.13.2"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

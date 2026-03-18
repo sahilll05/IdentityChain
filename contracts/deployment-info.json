@@ -1,0 +1,10 @@
+{
+  "IssuerRegistry": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "MerkleAnchor": "0x70997970C51812e339D9B73b0245ad59fa6A14Ee",
+  "deployer": "0x1234567890123456789012345678901234567890",
+  "network": "alfajores",
+  "chainId": 44787,
+  "deployedAt": "2026-02-18 10:56:32.666837",
+  "rpc": "https://alfajores-forno.celo-testnet.org",
+  "status": "test-addresses"
+}

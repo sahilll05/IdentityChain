@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: keycloak-realm-config
+  namespace: digival
+data:
+  realm.json: |
+    {
+      "realm": "identitychain",
+      "enabled": true,
+      "accessTokenLifespan": 3600,
+      "refreshTokenLifespan": 86400,
+      "clients": [
+        {
+          "clientId": "identity-app",
+          "name": "DigiValt Identity Wallet",
+          "public": true,
+          "redirectUris": [
+            "http://localhost:3000/*",
+            "https://wallet.digival.io/*"
+          ]
+        },
+        {
+          "clientId": "issuer-portal",
+          "name": "DigiValt Issuer Portal",
+          "public": false,
+          "redirectUris": [
+            "http://localhost:3001/*",
+            "https://issuer.digival.io/*"
+          ]
+        },
+        {
+          "clientId": "dev-portal",
+          "name": "DigiValt Developer Portal",
+          "public": false,
+          "redirectUris": [
+            "http://localhost:3002/*",
+            "https://dev.digival.io/*"
+          ]
+        },
+        {
+          "clientId": "admin-portal",
+          "name": "DigiValt Admin Panel",
+          "public": false,
+          "redirectUris": [
+            "https://admin.digival.io/*"
+          ]
+        }
+      ],
+      "roles": {
+        "realm": [
+          {
+            "name": "admin",
+            "description": "Administrator role"
+          },
+          {
+            "name": "issuer",
+            "description": "Issuer institution"
+          },
+          {
+            "name": "sp",
+            "description": "Service Provider"
+          },
+          {
+            "name": "user",
+            "description": "Regular user"
+          }
+        ]
+      }
+    }
